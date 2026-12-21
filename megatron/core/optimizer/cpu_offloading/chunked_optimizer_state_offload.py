@@ -946,10 +946,8 @@ class ChunkedOptimizerStateOffloader:
     ) -> List[tuple[torch.Tensor, str, torch.Tensor, torch.Tensor]]:
         """Return CUDA scale staging tensors paired with their pinned CPU buffers."""
 
-        if not self._cpu_scales:
-            return []
         scales_map = self._optimizer_scales()
-        if scales_map is None:
+        if scales_map is None or not self._cpu_scales:
             return []
         views = []
         for param in chunk.params:
