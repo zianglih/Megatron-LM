@@ -992,10 +992,8 @@ class ChunkedOptimizerStateOffloader:
     ) -> List[tuple[tuple[tuple[torch.Tensor, str], ...], torch.Tensor, torch.Tensor]]:
         """Return packed (keys, cpu_pack, gpu_pack) tuples for a chunk's CPU-offloaded scales."""
 
-        if not self._cpu_scales:
-            return []
         scales_map = self._optimizer_scales()
-        if scales_map is None:
+        if scales_map is None or not self._cpu_scales:
             return []
         groups: Dict[
             tuple[torch.device, torch.dtype], List[tuple[torch.Tensor, str, torch.Tensor]]
