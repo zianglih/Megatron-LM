@@ -1228,7 +1228,10 @@ class TestDistributedOptimizer:
             load_template = optimizer_B.sharded_state_dict(
                 model_B.sharded_state_dict(), is_loading=True, metadata=metadata
             )
-            for model_param, (group_idx, group_order) in dist_opt_B.model_param_group_index_map.items():
+            for model_param, (
+                group_idx,
+                group_order,
+            ) in dist_opt_B.model_param_group_index_map.items():
                 shard = dist_opt_B.optimizer.param_groups[group_idx]['params'][group_order]
                 master = dist_opt_B.optimizer.state[shard]['master_param']
                 expected_dtype = (
